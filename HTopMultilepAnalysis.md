@@ -35,7 +35,7 @@ It works by setting up an [ASG Base](https://twiki.cern.ch/twiki/bin/view/AtlasP
 In order to be up and running, you need first to check out some suitable tag of both HTopMultilepAnalysis and xAODAnaHelpers.
 Both packages are developed in Git now and take also advantage of the very nice features of the GitHub web interface. However, we still release tags also on SVN at CERN for non-Git-acquainted users.
 
-NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with ```git checkout -b [branchname] [tagname]``` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
+NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with `git checkout -b [branchname] [tagname]` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
 
 ### For Git users
 
@@ -47,7 +47,7 @@ cd xAODAnaHelpers
 git checkout -b  myxAHTagLocalName XX-YY-ZZ
 ```
 
-, where `<myxAHTagLocalName>` is a name of your choice for the local branch that points to the chosen tag. 
+, where `myxAHTagLocalName` is a name of your choice for the local branch that points to the chosen tag. 
 
 
 * checkout HTopML:
@@ -61,15 +61,21 @@ git checkout -b  myHTopMLTagLocalName XX-YY-ZZ
 
 ### For svn users
 
-    * checkout xAH:
+* checkout xAH:
 ```
 svn co svn+ssh://svn.cern.ch/reps/atlasinst/Institutes/UChicago/xAODAnaHelpers/tags/xAODAnaHelpers-XX-YY-ZZ xAODAnaHelpers
 ```
-    * checkout HTopML:
+* checkout HTopML:
 ```
 svn co svn+ssh://svn.cern.ch/reps/atlasphys-hsg8/Physics/Higgs/HSG8/AnalysisCode/multileptons/xAOD/HTopMultilepAnalysis/tags/HTopMultilepAnalysis-XX-YY-ZZ  HTopMultilepAnalysis
 ```
 
+### Current recommended tags
+
+Package name | Tag | ASG Release
+------------ | ---------- | ----------
+xAODAnaHelpers | 00-03-07 | 2.3.15
+HTopMultilepAnalysis | 00-01-03 | 2.3.15
 
 ## Setting up and running
 ## Configuring the algorithms
