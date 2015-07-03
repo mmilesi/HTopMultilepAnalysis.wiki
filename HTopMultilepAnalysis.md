@@ -31,6 +31,44 @@ This is a RootCore package to be used alongside [xAODAnaHelpers](https://github.
 It works by setting up an [ASG Base](https://twiki.cern.ch/twiki/bin/view/AtlasProtected/AnalysisBase) release.
 
 ## Installing
+
+In order to be up and running, you need first to check out some suitable tag of both HTopMultilepAnalysis and xAODAnaHelpers.
+Both packages are developed in Git now and take also advantage of the very nice features of the GitHub web interface. However, we still release tags also on SVN at CERN for non-Git-acquainted users.
+
+NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with ```git checkout -b [branchname] [tagname]``` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
+
+* For git users
+
+    * checkout xAH:
+
+```
+git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
+cd xAODAnaHelpers
+git checkout -b  myxAHTagLocalName XX-YY-ZZ
+```
+
+, where ```myxAHTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. 
+
+    * checkout HTopML:
+```
+git clone git@github.com:mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
+cd HTopMultilepAnalysis
+git checkout -b  myHTopMLTagLocalName XX-YY-ZZ
+```
+, where ```myHTopMLTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. 
+
+* For svn users
+
+    * checkout xAH:
+```
+svn co svn+ssh://svn.cern.ch/reps/atlasinst/Institutes/UChicago/xAODAnaHelpers/tags/xAODAnaHelpers-XX-YY-ZZ xAODAnaHelpers
+```
+    * checkout HTopML:
+```
+svn co svn+ssh://svn.cern.ch/reps/atlasphys-hsg8/Physics/Higgs/HSG8/AnalysisCode/multileptons/xAOD/HTopMultilepAnalysis/tags/HTopMultilepAnalysis-XX-YY-ZZ  HTopMultilepAnalysis
+```
+
+
 ## Setting up and running
 ## Configuring the algorithms
 ## Working on the Grid
