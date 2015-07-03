@@ -39,7 +39,7 @@ NB: in Git, you can’t really check out a tag, since they can’t be moved arou
 
 ### For Git users
 
-    * checkout xAH:
+* checkout xAH:
 
 ```
 git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
@@ -47,10 +47,10 @@ cd xAODAnaHelpers
 git checkout -b  myxAHTagLocalName XX-YY-ZZ
 ```
 
-, where ```myxAHTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. 
+, where `<myxAHTagLocalName>` is a name of your choice for the local branch that points to the chosen tag. 
 
 
-    * checkout HTopML:
+* checkout HTopML:
 
 ```
 git clone git@github.com:mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
