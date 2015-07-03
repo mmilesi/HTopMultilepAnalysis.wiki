@@ -4,6 +4,7 @@
 
 - [Introduction](#introduction)
   - [Installing](#installing)
+  - [Current recommended tags](#recommendedtags)
   - [Setting up and running](#setupandrun)
   - [Configuring the algorithms](#configuring-algorithms)
   - [Working on the Grid](#work-on-the-grid)
@@ -59,7 +60,7 @@ git checkout -b  myHTopMLTagLocalName XX-YY-ZZ
 ```
 , where ```myHTopMLTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. 
 
-### For svn users
+### For SVN users
 
 * checkout xAH:
 ```
@@ -70,7 +71,9 @@ svn co svn+ssh://svn.cern.ch/reps/atlasinst/Institutes/UChicago/xAODAnaHelpers/t
 svn co svn+ssh://svn.cern.ch/reps/atlasphys-hsg8/Physics/Higgs/HSG8/AnalysisCode/multileptons/xAOD/HTopMultilepAnalysis/tags/HTopMultilepAnalysis-XX-YY-ZZ  HTopMultilepAnalysis
 ```
 
-### Current recommended tags
+## Current recommended tags
+
+Make sure you download **both** packages and setup the correct ASG release!
 
 Package name | Tag | ASG Release
 ------------ | ---------- | ----------
@@ -78,6 +81,35 @@ xAODAnaHelpers | 00-03-07 | 2.3.15
 HTopMultilepAnalysis | 00-01-03 | 2.3.15
 
 ## Setting up and running
+
+* Setup the release:
+
+```
+rcSetup Base,2.X.Y
+``` 
+
+* Checkout requested special tags of ASG packages (**una tantum**):
+
+You need to manually checkout some ASG packages and apply some svn patches. Execute a handy python helper (remembering to give as command argument also the number identifier of this ASG release), and you'll automatically have all the recommended package tags for the release you are using:
+
+```
+python xAODAnaHelpers/scripts/checkoutASGtags.py 2.X.Y
+```
+
+* Compile with RootCore:
+
+```
+rc find packages
+rc compile
+```
+
+* Run the analysis (on the local driver):
+
+It's now time to run! Let's create a soft link to the `scripts/` directory first:
+
+```
+ln -s HTopMultilepAnalysis /scripts .
+```
 ## Configuring the algorithms
 ## Working on the Grid
 
