@@ -37,7 +37,7 @@ Both packages are developed in Git now and take also advantage of the very nice 
 
 NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with ```git checkout -b [branchname] [tagname]``` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
 
-* For git users
+### For Git users
 
     * checkout xAH:
 
@@ -49,7 +49,9 @@ git checkout -b  myxAHTagLocalName XX-YY-ZZ
 
 , where ```myxAHTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. 
 
+
     * checkout HTopML:
+
 ```
 git clone git@github.com:mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
 cd HTopMultilepAnalysis
@@ -57,7 +59,7 @@ git checkout -b  myHTopMLTagLocalName XX-YY-ZZ
 ```
 , where ```myHTopMLTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. 
 
-* For svn users
+### For svn users
 
     * checkout xAH:
 ```
