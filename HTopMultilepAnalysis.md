@@ -34,7 +34,7 @@ It works by setting up an [ASG Base](https://twiki.cern.ch/twiki/bin/view/AtlasP
 ## Installing
 
 In order to be up and running, you need first to check out some suitable tag of both HTopMultilepAnalysis and xAODAnaHelpers.
-Both packages are developed in Git now and take also advantage of the very nice features of the GitHub web interface. However, we still release tags also on SVN at CERN for non-Git-acquainted users.
+Both packages are maintained in Git now and take also advantage of the very nice features of the GitHub web interface. However, we still release tags also on SVN at CERN for non-Git-acquainted users.
 
 NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with `git checkout -b [branchname] [tagname]` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
 
@@ -96,6 +96,8 @@ You need to manually checkout some ASG packages and apply some svn patches. Exec
 python xAODAnaHelpers/scripts/checkoutASGtags.py 2.X.Y
 ```
 
+This has to be done only for the first time you set up a given ASG release!
+
 * Compile with RootCore:
 
 ```
@@ -110,7 +112,39 @@ It's now time to run! Let's create a soft link to the `scripts/` directory first
 ```
 ln -s HTopMultilepAnalysis /scripts .
 ```
+
+Have a look at the content of the scripts/ folder:
+
+```
+submit-grid-HTopMultilep.sh
+submit-grid-singleDS-HTopMultilep.sh
+submit-local-HTopMultilep.sh
+submit-lxbatch-HTopMultilep.sh
+```
+
+These one-liner bash scripts contain just the shell command sequence that is used to run the job steering macro on the various drivers (local, grid ...). As an example, let's see how to submit a local job for the main HTopMultilepAnalyis, running on a single dataset:
+
+```
+test-HTopMultilep --inDSType INDSTYPE --inDir /PATH/TO/DIR/CONTAINING/DATASET/ --inDSName DATASETFOLDER --outDir OUTDIR --maxEvents N
+```
+
+where:
+
+* `INDSTYPE` is a string that is used to identify the sample processed. It's needed to distinguish full xAODs from DxAODs, and should have a structure like (e.g.) `INDSTYPE=DxAOD-2015-13TeV`
+* `/PATH/TO/DIR/CONTAINING/DATASET/` is the path to the directory containing the datasets sub-directories
+* `DATASETFOLDER` is the name of the folder relative to the dataset under question
+* `OUTDIR` is the name of the output directory which will be created where the job has been executed. It will contain the output histograms, trees, cutflow histograms etc. The choice of the name of this folder is up to the user
+* `N`: must specify on how many events you wish to run over ( N = -1 : run on all events ) 
+
+Other options are available. They can be shown just by doing:
+
+```
+test-HTopMultilep --help
+```
+
 ## Configuring the algorithms
+
+
 ## Working on the Grid
 
 # Algorithms Available
