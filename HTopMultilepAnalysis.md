@@ -142,6 +142,18 @@ Other options are available. They can be shown just by doing:
 test-HTopMultilep --help
 ```
 
+The macro executed by the above command is the:
+
+```
+test-HTopMultilepAnalysis.cxx
+```
+
+in the `util/` folder. It's fairly simple C++ macro that is used to:
+
+* instantiate and configure all the xAH and HTopML algorithms needed by the user
+* set the order of call of the algorithms
+* send the job to the selected `EL::Driver` (local, grid, batch ... so far I tested only local and grid! )
+
 ## Configuring the algorithms
 
 The configuration files are located into the `HTopMultilepAnalysis/data/` directory. For each algorithm category, the `*.config` files have been put into separate subdirectories:
@@ -274,6 +286,28 @@ An `EL::Algorithm` managing the `ROOT::TTree` writing.
 This is the algorithm which gets instantiated and configured by the user through the `*.config` file in the `data/Tree/` folder.
 
 Via configuration, the user can decide whether to dump or not some basic sets of branches for the event/object collections defined in the [xAH::HelpTreeBase](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelpTreeBase.cxx) algorithm (e.g., basic kinematic variables for electrons, electron track parameters, isolation variables etc. ).
+
+A configuration file to set the level of output in the final n-tuple is (e.g.):
+
+```
+HTopMultilepAnalysis/data/Tree/tree_HTopMultilep_DxAOD-DC14-8TeV.config
+```
+
+, specifically at the lines:
+
+```
+EventDetailStr  "pileup"
+
+MuonDetailStr  "kinematic trackparams trackhitcont"
+
+...
+```
+
+The available strings used to decide the sets of output branches for each "object" are defined in [xAH::HelperClasses.cxx](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelperClasses.cxx) in the `*InfoSwitch::initialize()`methods. 
+
+Beware that these string configurations will affect only the "basic" branches defined in the  xAH::HelpTreeBase](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelpTreeBase.cxx) class, since these are branches that will most likely be in common between any analysis using xAH. 
+
+At this stage, I haven't implemented such a thing for the branches defined in the `HTopMultilepTree.h` derived class, but can be easily done if needed.
 
 The custom branches defined in HTopMultilepTree.cxx (see below) will be fully dumped instead.
 
