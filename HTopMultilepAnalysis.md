@@ -212,8 +212,44 @@ Inside the steering macro, it's possible to configure the grid job using [EventL
 
 # Algorithms Available
 
+Let's now have a look at what the main parts of the code do.
+
 ## Event Selection
+
+### HTopMultilepEventSelector.cxx
+
+An algorithm that applies an event selection.
+At the moment, the user can apply a cut based on:
+
+```
+( ( minimum number of leptons (muons + electrons) ) || ( minimum number of leptons and taus) ) && minimum number of b-jets.
+```
+
+NB: At this stage, the muons and electrons are combined into a "leptons" xAOD custom container, which is then used by all the algorithms downstream. 
+
 ## Analysis categorisation
+
+### HTpMultilepAnalysis.cxx
+
+The main HTop analysis algorithm.
+
+It retrieves objects manipulated by the xAH algorithms upstream, and applies analysis-specific event/object categorisation.
+
+The main methods of this class are:
+
+* `HTopMultilepAnalysis::addChannelDecorations()`
+
+A method used to decorate event and lepton objects with specific attributes used afterwards for category definitions.
+These custom attributes are also crucial for the subsequent calculation of the MM weights.
+
+* `HTopMultilepAnalysis::fakeWeightCalculator()`
+
+A method that calculates the Matrix Method weights for the fake lepton background estimation. Real/fake rates are manually plugged in at the moment, but in the future the "baseline" rates will be read from an external ROOT file.
+
+* `HTopMultilepAnalysis::applyTagAndProbeRFRateMeasurement()`
+
+A method that performs a selection for real and fake-enriched CRs (low jet multiplicity, OS and SS respectively), and then defines "Tag&Probe" leptons. The probe in each CR (OS, SS) is used to derive the rates offline, by taking the ratio ( N. probe Tight / N. probe Tight ) binned in pT and eta.
+
 ## Truth Matching
 ## NTuple Creation
 
