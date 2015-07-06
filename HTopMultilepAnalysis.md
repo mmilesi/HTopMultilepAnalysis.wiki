@@ -251,6 +251,35 @@ A method that calculates the Matrix Method weights for the fake lepton backgroun
 A method that performs a selection for real and fake-enriched CRs (low jet multiplicity, OS and SS respectively), and then defines "Tag&Probe" leptons. The probe in each CR (OS, SS) is used to derive the rates offline, by taking the ratio ( N. probe Tight / N. probe Tight ) binned in pT and eta.
 
 ## Truth Matching
+
+### TruthMatchAlgo.cxx
+
+An algorithm that applies truth matching to the reconstructed objects, and decorates them with info about the truth type and origin, as well as info for charge flip leptons.
+
+The main methods of this class are:
+
+* `TruthMatchAlgo::applyTruthMatchingMuonMC15()`
+
+* `TruthMatchAlgo::applyTruthMatchingElectronMC15()`
+
+In these methods we take advantage of the already stored info on the `xAOD::Electron` objects ( i.e., truthType and truthOrigin of the truth particle that has been found matching this electron at reconstruction level ).
+To retrieve the same information for the `xAOD::Muon` objects, we either need to pass through the "MuonTruthParticles" `xAOD::TruthParticleContainer` or do a track matching, depending on whether the muon has an ID track or not.
+
 ## NTuple Creation
+
+### HTopMultilepTreeAlgo.cxx	
+
+An `EL::Algorithm` managing the `ROOT::TTree` writing.
+
+This is the algorithm which gets instantiated and configured by the user through the `*.config` file in the `data/Tree/` folder.
+
+Via configuration, the user can decide whether to dump or not some basic sets of branches for the event/object collections defined in the [xAH::HelpTreeBase](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelpTreeBase.cxx) algorithm (e.g., basic kinematic variables for electrons, electron track parameters, isolation variables etc. ).
+
+The custom branches defined in HTopMultilepTree.cxx (see below) will be fully dumped instead.
+
+### HTopMultlepTree.cxx
+
+This is where the user defines the custom `ROOT::TTree` branches to be dumped in the n-tuple. 
+They get filled by either accessing primitive attributes of the objects (e.g. `pt`, `eta`, ...) or by accessing previously applied decorations of the objects themselves (e.g., `isTight`, ... )
 
 # Handling Systematics
