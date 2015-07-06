@@ -4,21 +4,21 @@
 
 - [Introduction](#introduction)
   - [Installing](#installing)
-  - [Current recommended tags](#recommendedtags)
-  - [Setting up and running](#setupandrun)
-  - [Configuring the algorithms](#configuring-algorithms)
-  - [Working on the Grid](#work-on-the-grid)
-- [Algorithms Available](#algorithms-available)
-  - [Event Selection](#event-selection)
+  - [Current recommended tags](#currentrecommendedtags)
+  - [Setting up and running](#settingupandrunning)
+  - [Configuring the algorithms](#configuringthealgorithms)
+  - [Working on the Grid](#workingonthegrid)
+- [Algorithms Available](#algorithmsavailable)
+  - [Event Selection](#eventselection)
     - [HTopMultilepEventSelection.cxx](#htopmultilepeventselection)
-  - [Analysis categorisation](#analysis-categorisation)
+  - [Analysis categorisation](#analysiscategorisation)
     - [HTopMultiepAnalysis.cxx](#htopmultilepanalysis)
-  - [Truth Matching](#truth-matching)
+  - [Truth Matching](#truthmatching)
     - [TruthMatchAlgo.cxx](#truthmatchalgo)
-  - [NTuple Creation](#ntuple-creation)
+  - [NTuple Creation](#ntuplecreation)
     - [HtopMultilepTreeAlgo.cxx](#htopmultileptreealgo)
     - [HtopMultilepTree.cxx](#htopmultileptree)
-- [Handling Systematics](#handling-systematics)
+- [Handling Systematics](#handlingsystematics)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -134,7 +134,7 @@ where:
 * `/PATH/TO/DIR/CONTAINING/DATASET/` is the path to the directory containing the datasets sub-directories
 * `DATASETFOLDER` is the name of the folder relative to the dataset under question
 * `OUTDIR` is the name of the output directory which will be created where the job has been executed. It will contain the output histograms, trees, cutflow histograms etc. The choice of the name of this folder is up to the user
-* `N`: must specify on how many events you wish to run over ( N = -1 : run on all events ) 
+* `N`: must specify on how many events you wish to run over (`N = -1` : run on all events) 
 
 Other options are available. They can be shown just by doing:
 
@@ -144,8 +144,71 @@ test-HTopMultilep --help
 
 ## Configuring the algorithms
 
+The configuration files are located into the `HTopMultilepAnalysis/data/` directory. For each algorithm category, the `*.config` files have been put into separate subdirectories:
+
+```
+Event/
+Muons/
+Electrons/
+Jets/
+MET/
+Tracks/
+OverlapRemoval/
+Analysis/
+Tree/
+```
+The name of the configuration files themselves, and the lines where option flags, cut thresholds, WPs are set should be pretty straightforward to understand.
+
+A few words on the:
+
+```
+InputContainer     MyContainer_IN
+OutputContainer    MyContainer_OUT
+```
+
+lines.
+
+The `MyContainer_IN` must be the name of the xAOD container that is going to be processed by this algorithm.
+In this regard, the place of the algorithm in question in the ordered list defined in the steering macro is crucial. That is, if this algo is the first in the list to handle, say, muons, then the input container will be the original xAOD container name (i.e., the one you see when you open the xAOD with the `ROOT::TBrowser` or with the `checkxAOD.py` script available in the ASG release). Whereas, if this algorithm processes muons after another algorithm, then the input container will be the output container of the upstream algorithm!
+
+Setting this I/O flags in the wrong way will result in an unpleasant crash at runtime.
+To better understand, take some time to look at how the I/O are set with the current configuration I have.
+
+The
+
+```
+InputAlgo   MyAlgo_IN
+OutputAlgo  MyAlgo_OUT
+```
+
+lines concern systematics management. Will explain about these soon, just ignore them for the time being...
 
 ## Working on the Grid
+
+A few important steps to do if you wish to run the analysis on the grid.
+
+As a first thing when you log in on your machine, you will need to set up dq2 and PanDA:
+
+```
+localSetupDQ2Client
+
+voms-proxy-init -voms atlas
+
+localSetupPandaClient currentJedi --noAthenaCheck
+```
+
+Only **after** doing this, setup the ASG release and compile (see instructions above).
+
+The steering macro provided handles grid jobs already. A typical submission command would be something like:
+
+```
+test-HTopMultilep --outDir OUTDIR --grid 1 -gridUser GRIDUSERNAME --inGridDSList HTopMultilepAnalysis /doc/{YOURSAMPLELIST}.txt --inDSType INDSTYPE --outDSID GRIDOUTDSIDENTIFIER
+```
+
+Have a look into the `doc/` folder to see how a sample list file looks like. The `GRIDOUTDSIDENTIFIER` is a name of your choice that will uniquely identify the output datasets of your grid job.
+
+When you issue the above command, you will be prompted to confirm the output DS identifier. If you say "yes", then the submission will start (usually takes a bit of time, depending on how many samples you are processing).
+Inside the steering macro, it's possible to configure the grid job using [EventLoop](https://twiki.cern.ch/twiki/bin/viewauth/AtlasProtected/EventLoop) metadata system, as like as you would do with a direct prun command.
 
 # Algorithms Available
 
