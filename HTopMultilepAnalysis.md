@@ -271,12 +271,18 @@ An algorithm that applies truth matching to the reconstructed objects, and decor
 
 The main methods of this class are:
 
-* `TruthMatchAlgo::applyTruthMatchingMuonMC15()`
+* `TruthMatchAlgo::applyTruthMatchingMuon()`
 
-* `TruthMatchAlgo::applyTruthMatchingElectronMC15()`
+* `TruthMatchAlgo::applyTruthMatchingElectron()`
 
 In these methods we take advantage of the already stored info on the `xAOD::Electron` objects ( i.e., truthType and truthOrigin of the truth particle that has been found matching this electron at reconstruction level ).
 To retrieve the same information for the `xAOD::Muon` objects, we either need to pass through the "MuonTruthParticles" `xAOD::TruthParticleContainer` or do a track matching, depending on whether the muon has an ID track or not.
+
+The method:
+
+* `TruthMatchAlgo::checkChargeFlip()`
+
+gets automatically called in the above functions. It finds the primitive (i.e., non-secondary) truth ancestor of the *truth* electron/muon that matches the *reconstructed* electron/muon under question, and if the ancestor is an electron/muon, it compares its charge to the one of the reconstructed particle to assess whether the latter has been reconstructed with flipped charge.
 
 ## NTuple Creation
 
