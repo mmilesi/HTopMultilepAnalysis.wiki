@@ -163,6 +163,7 @@ Event/
 Muons/
 Electrons/
 Jets/
+Taus/
 MET/
 Tracks/
 OverlapRemoval/
