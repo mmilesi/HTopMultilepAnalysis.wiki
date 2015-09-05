@@ -78,7 +78,7 @@ Make sure you download **both** packages and setup the correct ASG release!
 Package name | Tag | ASG Release
 ------------ | ---------- | ----------
 xAODAnaHelpers | 00-03-14 | 2.3.21
-HTopMultilepAnalysis | 00-01-09 | 2.3.21
+HTopMultilepAnalysis | 00-01-10 | 2.3.21
 
 **NB:**
 **Do not trust the configuration in `.config` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you intend.**
