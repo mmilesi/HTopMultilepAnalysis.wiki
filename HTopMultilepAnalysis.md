@@ -43,7 +43,7 @@ NB: in Git, you can’t really check out a tag, since they can’t be moved arou
 * checkout xAH:
 
 ```
-git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
+git clone git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
 cd xAODAnaHelpers
 git checkout -b  myxAHTagLocalName XX-YY-ZZ
 ```
