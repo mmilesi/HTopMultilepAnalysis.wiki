@@ -82,6 +82,7 @@ HTopMultilepAnalysis | 00-01-11 | 2.3.28
 
 **NB:**
 **Do not trust the configuration in `.config` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you intend.**
+**Also, make sure that the order of the algorithm calls in `util/test-HTopMultilep.cxx` reflects what you wish to do!**
 
 ## Setting up and running
 
