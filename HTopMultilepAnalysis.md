@@ -81,14 +81,9 @@ xAODAnaHelpers | 00-03-20 | 2.3.32
 HTopMultilepAnalysis | 00-01-12 | 2.3.32
 
 **NB:**
-**
-1. Do not trust the configuration in `.config` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you intend.**
-**
-2.
-Also, make sure that the order of the algorithm calls in `util/test-HTopMultilep.cxx` reflects what you wish to do!**
-**
-3.
-At present, a TauSelector module has not been implemented yet in xAODAnaHelpers. This implies that the OverlapRemoval is done by not including taus, at all. Make sure then you do not apply ANY cut on number of taus in your final plots (i.e., be inclusive in nTaus)** 
+**1. Do not trust the configuration in `.config` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you intend.**
+**2.Also, make sure that the order of the algorithm calls in `util/test-HTopMultilep.cxx` reflects what you wish to do!**
+**3.At present, a TauSelector module has not been implemented yet in xAODAnaHelpers. This implies that the OverlapRemoval is done by not including taus, at all. Make sure then you do not apply ANY cut on number of taus in your final plots (i.e., be inclusive in nTaus)** 
 
 ## Setting up and running
 
