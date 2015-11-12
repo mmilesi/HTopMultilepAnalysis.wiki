@@ -78,7 +78,7 @@ Make sure you download **both** packages and setup the correct ASG release!
 Package name | Tag | ASG Release
 ------------ | ---------- | ----------
 xAODAnaHelpers | HTopMultilep-00-01-00 | 2.3.32
-HTopMultilepAnalysis | 00-01-13 | 2.3.32
+HTopMultilepAnalysis | 00-01-14 | 2.3.32
 
 **NB:**
 
