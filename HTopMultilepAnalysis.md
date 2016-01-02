@@ -77,8 +77,8 @@ Make sure you download **both** packages and setup the correct ASG release!
 
 Package name | Tag | ASG Release
 ------------ | ---------- | ----------
-xAODAnaHelpers | HTopMultilep-00-01-02 | 2.3.32
-HTopMultilepAnalysis | 00-01-16 | 2.3.32
+xAODAnaHelpers | HTopMultilep-00-01-04 | 2.3.32
+HTopMultilepAnalysis | 00-01-18 | 2.3.32
 
 **NB:**
 
@@ -86,7 +86,6 @@ HTopMultilepAnalysis | 00-01-16 | 2.3.32
 
 **2.Also, make sure that the order of the algorithm calls in `util/test-HTopMultilep.cxx` reflects what you wish to do!**
 
-**3.At present, a TauSelector module has not been implemented yet in xAODAnaHelpers. This implies that the OverlapRemoval is done by not including taus, at all. Make sure then you do not apply ANY cut on number of taus in your final plots (i.e., be inclusive in nTaus)** 
 
 ## Setting up and running
 
