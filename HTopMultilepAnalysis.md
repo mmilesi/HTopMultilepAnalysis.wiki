@@ -112,7 +112,7 @@ rc find packages
 rc compile
 ```
 
-* Run the analysis (on the local driver):
+* Run the analysis:
 
 It's now time to run! Let's create a soft link to the `scripts/` directory first:
 
