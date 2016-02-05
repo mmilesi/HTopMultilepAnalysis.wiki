@@ -34,7 +34,9 @@ It works by setting up an [ASG Base](https://twiki.cern.ch/twiki/bin/view/AtlasP
 ## Installing
 
 In order to be up and running, you need first to check out some suitable tag of both HTopMultilepAnalysis and xAODAnaHelpers.
-Both packages are maintained in Git now and take also advantage of the very nice features of the GitHub web interface. However, we still release tags also on SVN at CERN for non-Git-acquainted users.
+Both packages are maintained in Git now and take also advantage of the very nice features of the GitHub web interface. However, **upon request** we can still release tags also on SVN at CERN for non-Git-acquainted users.
+
+### Tags in Git
 
 NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with `git checkout -b [branchname] [tagname]` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
 
@@ -80,19 +82,13 @@ Package name | Tag | ASG Release
 xAODAnaHelpers | HTopMultilep-00-01-06 | 2.3.41
 HTopMultilepAnalysis | 00-01-19 | 2.3.41
 
-**NB:**
 
-**1. Do not trust the configuration in `.config` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you intend.**
-
-**2.Also, make sure that the order of the algorithm calls in `util/test-HTopMultilep.cxx` reflects what you wish to do!**
-
-
-## Setting up and running
+## Setting up
 
 * Setup the release:
 
 ```
-rcSetup Base,2.X.Y
+rcSetup Base,X.Y.Z
 ``` 
 
 * Checkout requested special tags of ASG packages (**una tantum**):
@@ -100,135 +96,86 @@ rcSetup Base,2.X.Y
 You need to manually checkout some ASG packages and apply some svn patches. Execute a handy python helper (remembering to give as command argument also the number identifier of this ASG release), and you'll automatically have all the recommended package tags for the release you are using:
 
 ```
-python xAODAnaHelpers/scripts/checkoutASGtags.py 2.X.Y
+python xAODAnaHelpers/scripts/checkoutASGtags.py X.Y.Z
 ```
 
 This has to be done only for the first time you set up a given ASG release!
 
 * Compile with RootCore:
 
+This needs to be done every time you log into a new session and setup the release:
+
 ```
 rc find packages
 rc compile
 ```
 
-* Run the analysis:
-
-It's now time to run! Let's create a soft link to the `scripts/` directory first:
+If you have changed ASG release, or added new algorithms to your package, cleanup RootCore before executing the two commands above:
 
 ```
-ln -s HTopMultilepAnalysis /scripts .
+rc clean
+rc clean_dep
 ```
 
-Have a look at the content of the scripts/ folder:
+## Running the analysis
+
+It's now time to run! For convenience, let's create a soft link to the `HTopMultilepAnalysis/scripts/` directory first:
 
 ```
-submit-grid-HTopMultilep.sh
-submit-grid-singleDS-HTopMultilep.sh
+ln -s HTopMultilepAnalysis/scripts .
+```
+
+Let's look at the content of the scripts/ folder.
+
+ * Configuration scripts
+
+```
+HTopMultilep_config.py	
+jobOptions_HTopMultilep.py  
+```
+
+In `HTopMultilep_config.py` the user configures the analysis algorithms by means of python dictionaries setting the values for the algo's options. In `jobOptions_HTopMultilep.py`, the order of call of the algorithms is set and the configuration is read.
+
+**NB:**
+
+**1. Do not trust the configuration in `scripts/HTopMultilep_config.py` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you want.**
+
+**2.Also, make sure that the order of the algorithm calls in `scripts/jobOptions_HTopMultilep.py` reflects what you wish to do!**
+
+ * Execution scripts
+
+```
+submit-FAX-HTopMultilep.sh  
+submit-grid-HTopMultilep.sh  
 submit-local-HTopMultilep.sh
-submit-lxbatch-HTopMultilep.sh
 ```
 
-These one-liner bash scripts contain just the shell command sequence that is used to run the job steering macro on the various drivers (local, grid ...). As an example, let's see how to submit a local job for the main HTopMultilepAnalyis, running on a single dataset:
+These bash scripts contain just the command sequence that is used to run the job steering macro `xAH_run.py` on the various drivers (local, grid, FAX ...). 
+
+For instance, to submit a local job for the main HTopMultilepAnalyis, simply modify the parameters into `submit-local-HTopMultilep.sh` (should be pretty straightforward to figure out how :wink: ) and source the script:
 
 ```
-test-HTopMultilep --inDSType INDSTYPE --inDir /PATH/TO/DIR/CONTAINING/DATASET/ --inDSName DATASETFOLDER --outDir OUTDIR --maxEvents N
+source scripts/submit-local-HTopMultilep.sh
 ```
 
-where:
-
-* `INDSTYPE` is a string that is used to identify the sample processed. It's needed to distinguish full xAODs from DxAODs, and should have a structure like (e.g.) `INDSTYPE=DxAOD-2015-13TeV`
-* `/PATH/TO/DIR/CONTAINING/DATASET/` is the path to the directory containing the datasets sub-directories
-* `DATASETFOLDER` is the name of the folder relative to the dataset under question
-* `OUTDIR` is the name of the output directory which will be created where the job has been executed. It will contain the output histograms, trees, cutflow histograms etc. The choice of the name of this folder is up to the user
-* `N`: must specify on how many events you wish to run over (`N = -1` : run on all events) 
-
-Other options are available. They can be shown just by doing:
+A large number of options is available for `xAH_run.py`. Just type:
 
 ```
-test-HTopMultilep --help
+xAH_run.py --help
 ```
 
-The macro executed by the above command is the:
+or look up into the [online docs](https://xaodanahelpers.readthedocs.org/en/latest/UsingUs.html)
+
+
+ * Setup scripts
 
 ```
-test-HTopMultilepAnalysis.cxx
+setupForFAX.sh  
+setupForGrid.sh  
 ```
 
-in the `util/` folder. It's fairly simple C++ macro that is used to:
+A few helper scripts which need to be sourced whether you wish to run on the Grid, or using FAX. Remember to source these scripts first, and only **after** doing this, setup the ASG release and compile (see instructions above).
 
-* instantiate and configure all the xAH and HTopML algorithms needed by the user
-* set the order of call of the algorithms
-* send the job to the selected `EL::Driver` (local, grid, batch ... so far I tested only local and grid! )
-
-## Configuring the algorithms
-
-The configuration files are located into the `HTopMultilepAnalysis/data/` directory. For each algorithm category, the `*.config` files have been put into separate subdirectories:
-
-```
-Event/
-Muons/
-Electrons/
-Jets/
-Taus/
-MET/
-Tracks/
-OverlapRemoval/
-Analysis/
-Tree/
-```
-The name of the configuration files themselves, and the lines where option flags, cut thresholds, WPs are set should be pretty straightforward to understand.
-
-A few words on the:
-
-```
-InputContainer     MyContainer_IN
-OutputContainer    MyContainer_OUT
-```
-
-lines.
-
-The `MyContainer_IN` must be the name of the xAOD container that is going to be processed by this algorithm.
-In this regard, the place of the algorithm in question in the ordered list defined in the steering macro is crucial. That is, if this algo is the first in the list to handle, say, muons, then the input container will be the original xAOD container name (i.e., the one you see when you open the xAOD with the `ROOT::TBrowser` or with the `checkxAOD.py` script available in the ASG release). Whereas, if this algorithm processes muons after another algorithm, then the input container will be the output container of the upstream algorithm!
-
-Setting this I/O flags in the wrong way will result in an unpleasant crash at runtime.
-To better understand, take some time to look at how the I/O are set with the current configuration I have.
-
-The
-
-```
-InputAlgo   MyAlgo_IN
-OutputAlgo  MyAlgo_OUT
-```
-
-lines concern systematics management. Will explain about these soon, just ignore them for the time being...
-
-## Working on the Grid
-
-A few important steps to do if you wish to run the analysis on the grid.
-
-As a first thing when you log in on your machine, you will need to set up dq2 and PanDA:
-
-```
-localSetupDQ2Client
-
-voms-proxy-init -voms atlas
-
-localSetupPandaClient currentJedi --noAthenaCheck
-```
-
-Only **after** doing this, setup the ASG release and compile (see instructions above).
-
-The steering macro provided handles grid jobs already. A typical submission command would be something like:
-
-```
-test-HTopMultilep --outDir OUTDIR --grid 1 -gridUser GRIDUSERNAME --inGridDSList HTopMultilepAnalysis /doc/{YOURSAMPLELIST}.txt --inDSType INDSTYPE --outDSID GRIDOUTDSIDENTIFIER
-```
-
-Have a look into the `doc/` folder to see how a sample list file looks like. The `GRIDOUTDSIDENTIFIER` is a name of your choice that will uniquely identify the output datasets of your grid job.
-
-When you issue the above command, you will be prompted to confirm the output DS identifier. If you say "yes", then the submission will start (usually takes a bit of time, depending on how many samples you are processing).
-Inside the steering macro, it's possible to configure the grid job using [EventLoop](https://twiki.cern.ch/twiki/bin/viewauth/AtlasProtected/EventLoop) metadata system, as like as you would do with a direct prun command.
 
 # Algorithms Available
 
