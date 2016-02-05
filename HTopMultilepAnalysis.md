@@ -92,13 +92,14 @@ rcSetup Base,X.Y.Z
 
 * Checkout requested special tags of ASG packages (**una tantum**):
 
-You need to manually checkout some ASG packages and apply some svn patches. Execute a handy python helper (remembering to give as command argument also the number identifier of this ASG release), and you'll automatically have all the recommended package tags for the release you are using:
+Sometimes in order to get `xAODAnaHelpers` work you need to manually checkout some ASG packages (and/or apply some svn patches to the packages in the ASG release). 
+By executing a handy python helper (remembering to give as command argument also the number identifier of the ASG release of your choice), and you'll automatically have all the recommended package tags:
 
 ```
 python xAODAnaHelpers/scripts/checkoutASGtags.py X.Y.Z
 ```
 
-This has to be done only for the first time you set up a given ASG release!
+This has to be done only for the first time you set up a given ASG release! Remember to execute it every time you update the release though.
 
 * Compile with RootCore:
 
