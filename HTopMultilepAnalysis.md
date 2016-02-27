@@ -17,7 +17,6 @@
   - [NTuple Creation](#ntuplecreation)
     - [HtopMultilepTreeAlgo.cxx](#htopmultileptreealgo)
     - [HtopMultilepTree.cxx](#htopmultileptree)
-- [Handling Systematics](#handlingsystematics)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -140,7 +139,7 @@ In `HTopMultilep_config.py` the user configures the analysis algorithms by means
 
 **1. Do not trust the configuration in `scripts/HTopMultilep_config.py` files blindly, not even for tags! That is, always check that the configuration for the algorithms is really the one you want.**
 
-**2.Also, make sure that the order of the algorithm calls in `scripts/jobOptions_HTopMultilep.py` reflects what you wish to do!**
+**2. Also, make sure that the order of the algorithm calls in `scripts/jobOptions_HTopMultilep.py` reflects what you wish to do!**
 
  * Execution scripts
 
@@ -185,22 +184,22 @@ Let's now have a look at what the main parts of the code do.
 
 ### HTopMultilepEventSelector.cxx
 
-An algorithm that applies an event selection.
+An algorithm that applies an event selection based on object counting.
 At the moment, the user can apply a cut based on:
 
-```
-( ( minimum number of leptons (muons + electrons) ) || ( minimum number of leptons and taus) ) && minimum number of b-jets.
-```
+ * minimum/maximum number of *leptons* (muons + electrons)
+ * minimum/maximum number of *b-jets* (BTagging can be configured)
+ * minimum/maximum number of jets (inclusive LF+HF)
 
-NB: At this stage, the muons and electrons are combined into a "leptons" xAOD custom container, which is then used by all the algorithms downstream. 
+**NB**: In this algorithm, muons and electrons are combined into a "leptons" `xAOD` container, which is then used by all the algorithms downstream. So the usage of this algorithm is **mandatory**. 
 
 ## Analysis categorisation
 
-### HTpMultilepAnalysis.cxx
+### HTopMultilepAnalysis.cxx
 
 The main HTop analysis algorithm.
 
-It retrieves objects manipulated by the xAH algorithms upstream, and applies analysis-specific event/object categorisation.
+It retrieves objects manipulated by the xAH/HtopMultilep algorithms upstream, and applies analysis-specific event/object categorisation.
 
 The main methods of this class are:
 
@@ -211,11 +210,23 @@ These custom attributes are also crucial for the subsequent calculation of the M
 
 * `HTopMultilepAnalysis::fakeWeightCalculator()`
 
-A method that calculates the Matrix Method weights for the fake lepton background estimation. Real/fake rates are manually plugged in at the moment, but in the future the "baseline" rates will be read from an external ROOT file.
+A method that calculates the Matrix Method/Fake Factor weights for the fake lepton background estimation. Rates are read from an external ROOT file.
 
-* `HTopMultilepAnalysis:: defineTagAndProbeRFRateVars()`
+* `HTopMultilepAnalysis::defineTagAndProbeRFRateVars()`
 
-A method that performs a selection for real and fake-enriched CRs (low jet multiplicity, OS and SS respectively), and then defines "Tag&Probe" leptons. The probe in each CR (OS, SS) is used to derive the rates offline, by taking the ratio ( N. probe Tight / N. probe Tight ) binned in pT and eta.
+Definition of tag and probe leptons used to measure real/fake efficiencies for background estimation.
+
+* `HTopMultilepAnalysis::QMisIDWeightCalculator()` 
+
+A method that calculates the weights for data-driven charge flip background estimation. Rates are read from an external ROOT file.
+
+* `HTopMultilepAnalysis::computeEventLepTrigSF()`
+
+Compute the event weight for lepton trigger scale factors, starting from the per-object weights.
+
+* `HTopMultilepAnalysis::computeEventLepSF()`
+
+Compute the event weight for lepton reconstruction, ID, isolation... SFs, starting from the per-object weights.
 
 ## Truth Matching
 
@@ -248,22 +259,6 @@ This is the algorithm which gets instantiated and configured by the user through
 
 Via configuration, the user can decide whether to dump or not some basic sets of branches for the event/object collections defined in the [xAH::HelpTreeBase](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelpTreeBase.cxx) algorithm (e.g., basic kinematic variables for electrons, electron track parameters, isolation variables etc. ).
 
-A configuration file to set the level of output in the final n-tuple is (e.g.):
-
-```
-HTopMultilepAnalysis/data/Tree/tree_HTopMultilep_DxAOD-DC14-8TeV.config
-```
-
-, specifically at the lines:
-
-```
-EventDetailStr  "pileup"
-
-MuonDetailStr  "kinematic trackparams trackhitcont"
-
-...
-```
-
 The available strings used to decide the sets of output branches for each "object" are defined in [xAH::HelperClasses.cxx](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelperClasses.cxx) in the `*InfoSwitch::initialize()`methods. 
 
 Beware that these string configurations will affect only the "basic" branches defined in the  xAH::HelpTreeBase](https://github.com/UCATLAS/xAODAnaHelpers/blob/master/Root/HelpTreeBase.cxx) class, since these are branches that will most likely be in common between any analysis using xAH. 
@@ -276,5 +271,3 @@ The custom branches defined in HTopMultilepTree.cxx (see below) will be fully du
 
 This is where the user defines the custom `ROOT::TTree` branches to be dumped in the n-tuple. 
 They get filled by either accessing primitive attributes of the objects (e.g. `pt`, `eta`, ...) or by accessing previously applied decorations of the objects themselves (e.g., `isTight`, ... )
-
-# Handling Systematics
