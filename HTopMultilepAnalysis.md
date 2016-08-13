@@ -13,7 +13,6 @@
   - [TruthMatchAlgo.cxx](#truthmatchalgo)
   - [HTopMultilepTreeAlgo.cxx](#htopmultileptreealgo)
   - [HTopMultilepTree.cxx](#htopmultileptree)
-- [Plotting Utilities](#plotutils)
 
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -21,9 +20,7 @@
 <a name="introduction"/>
 # Introduction
 
-Welcome to the HTopMultilepAnalysis wiki!
-
-This is a RootCore package to be used alongside [xAODAnaHelpers](https://github.com/UCATLAS/xAODAnaHelpers) for the ATLAS Run2 ttH to multileptons analysis.
+A RootCore package to be used alongside [xAODAnaHelpers](https://github.com/UCATLAS/xAODAnaHelpers) for the ATLAS Run2 ttH to multileptons analysis.
 It works by setting up an appropriate [ASG Base](https://twiki.cern.ch/twiki/bin/view/AtlasProtected/AnalysisBase) release.
 
 <a name="currentrecommendedtags"/>
@@ -268,6 +265,3 @@ The custom branches defined in HTopMultilepTree.cxx (see below) will be fully du
 This is where the user defines the custom `ROOT::TTree` branches to be dumped in the n-tuple.
 They get filled by either accessing primitive attributes of the objects (e.g. `pt`, `eta`, ...) or by accessing previously applied decorations of the objects themselves (e.g., `isTight`, ... ).
 N.B: this class is **not** an `EL::Algorithm`!
-
-<a name="plotutils"/>
-# Plotting Utilities
