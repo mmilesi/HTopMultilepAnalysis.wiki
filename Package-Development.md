@@ -1,1 +1,1 @@
-Please refer to the [xAH Wiki Section](https://github.com/UCATLAS/xAODAnaHelpers/wiki/Package-Development) for package development guidelines!
+Please refer to the [xAH docs](https://xaodanahelpers.readthedocs.io/en/latest/Development.html) for package development guidelines!
