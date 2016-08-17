@@ -14,12 +14,17 @@
 <a name="plotting-utilities"/>
 # Plotting Utilities
 
-A set of python/C++ classes and scripts to define processes (signal, MC and data-driven backgrounds) and to create high quality ATLAS-style plots.
+```
+HTopMultilepAnalysis/PlotUtils/
+```
+
+A set of python/C++ classes and scripts to define processes (data, signal, MC and data-driven backgrounds) and to create high quality ATLAS-style plots.
+
 Dedicated utilites have been developed to derive real/fake efficiencies for fake background estimation directly from the histograms produced by the plotting tools.
 
 The plotting tools heavily inherit from the pre-existing Run 1 Melbourne Framework plotting tools (developed by KG Tan), which were successfully exploited in the H &#8594; &#x3C4;&#x3C4; analysis.
 
-To best profit from these tools, it is recommended to use **small** ntuples as input (should be no more than few tenths of GB in total), and make sure all the relevant branches are already included in the input trees, since these tools cannot augment trees on the fly.
+To best profit from these tools, it is recommended to use **small** ntuples as input (size should be no more than few tenths of GB in total), and make sure all the relevant branches are already included in the input trees, since these tools cannot augment trees on the fly.
 If you are using the HTop group ntuples, please check the following [section](Supporting-Algorithms.md) to see how to create custom mini ntuples with the HTopMultilepAnalysis framework.
 It is also preferable (but not mandatory) to use **flat** branches in the input ntuples.
 
@@ -84,7 +89,7 @@ This is the main script in which the user can configure:
  - input samples and metadata (sample ID, sample name...)
  - analysis selection cuts
  - weights and corrections
- - variables to be plot
+ - variables to be plotted
 
 Based on the input samples, the user can set the processes to be taken into account among the ones defined in `Backgrounds_HTopMultilep.py`.
 Systematics plots can also be obtained if needed.
