@@ -13,7 +13,8 @@
   - [TruthMatchAlgo.cxx](#truthmatchalgo)
   - [HTopMultilepTreeAlgo.cxx](#htopmultileptreealgo)
   - [HTopMultilepTree.cxx](#htopmultileptree)
-
+  - [HTopMultilepMiniNTupMaker.cxx](#htopmultilepminintupmaker)
+  - [HTopMultilepNTupReprocesser.cxx](#htopmultilepntupreprocesser)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -30,8 +31,8 @@ Make sure you download **both** packages and setup the correct ASG release!
 
 Package name | Tag | ASG Release
 ------------ | ---------- | ----------
-xAODAnaHelpers | HTopMultilep-00-02-00 | 2.4.15
-HTopMultilepAnalysis | 00-01-30 | 2.4.15
+xAODAnaHelpers | HTopMultilep-00-02-01 | 2.4.15
+HTopMultilepAnalysis | 00-02-00 | 2.4.15
 
 <a name="installing"/>
 ## Installing
@@ -115,7 +116,7 @@ rc clean_dep
 <a name="runningtheanalysis"/>
 ## Running the analysis
 
-It's now time to run! For convenience, let's create a soft link to the `HTopMultilepAnalysis/scripts/` directory first:
+It's now time to run! For convenience, create a soft link to the `HTopMultilepAnalysis/scripts/` directory first:
 
 ```
 ln -s HTopMultilepAnalysis/scripts .
@@ -265,3 +266,13 @@ The custom branches defined in HTopMultilepTree.cxx (see below) will be fully du
 This is where the user defines the custom `ROOT::TTree` branches to be dumped in the n-tuple.
 They get filled by either accessing primitive attributes of the objects (e.g. `pt`, `eta`, ...) or by accessing previously applied decorations of the objects themselves (e.g., `isTight`, ... ).
 N.B: this class is **not** an `EL::Algorithm`!
+
+<a name="htopmultilepminintupmaker"/>
+## HTopMultilepMiniNTupMaker.cxx
+
+See [section](Supporting-Algorithms.md).
+
+<a name="htopmultilepntupreprocesser"/>
+## HTopMultilepNTupReprocesser.cxx
+
+See [section](Supporting-Algorithms.md).
