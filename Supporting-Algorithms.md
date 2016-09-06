@@ -94,26 +94,26 @@ used taking the mini ntuples created with `HTopMultilepMiniNTupMaker` as input.
 ### QMisID weight
 
 The 2-dim charge flip rates are read from input ROOT files, and the input (data) tree is then augmented/updated with the per-event QMisID weight, with systematics.
-The weight is saved in the ntuple as a 3-dimensional `std::vector<float>`, where the different components are:
+The weight is saved in the ntuple as a 3 `float` branhces:
 
-  - [0]-th : nominal weight
-  - [1]-th : weight with all-leptons-UP variations of the rates (normalised to the nominal)
-  - [2]-th : weight with all-leptons-DOWN variation of the rates normalised to the nominal)
+  - `QMisIDWeight` : nominal weight
+  - `QMisIDWeight_up` : weight with all-leptons-UP variations of the rates (normalised to the nominal)
+  - `QMisIDWeight_dn` : weight with all-leptons-DOWN variation of the rates normalised to the nominal)
 
-Default values for the vector are `{1.0,1.0,1.0}` so that non-relevant events get unaffected by the weight.
+Default values for the weights are `{1.0,1.0,1.0}` so that non-relevant events get unaffected by the weight, if applied.
 
 This weight can be eventually used in the plotting utilities to reweight OS data events and get the final charge flip background estimate.
 
 The weight should be applied as follows:
 
 ```
-physics->Draw("myVar","QMisIDWeight[0] * (mySelection)")
+physics->Draw("myVar","QMisIDWeight * (mySelection)")
 ```
 
 for the nominal case, and
 
 ```
-physics->Draw("myVar","QMisIDWeight[0] * QMisIDWeight[1] * (mySelection)")
+physics->Draw("myVar","QMisIDWeight * QMisIDWeight_up * (mySelection)")
 ...
 
 ```
@@ -125,26 +125,26 @@ for the various systematics.
 The 1-dim real/fake lepton efficiencies (can use different parametrisations depending on configuration) are read from 
 input ROOT files, and the input (data) tree is then augmented/updated with the per-event Matrix Method weight for all the dilepton sidebands (TT,...), for both OS and SS events.
 
-The weight is saved in the ntuple as a 5-component `std::vector<float>`, where the different components are:
+The weight is saved in the ntuple as 5 `float` branches, where:
 
-  - [0]-th : nominal weight
-  - [1]-th : weight with all-leptons-UP variation of the REAL efficiencies (normalised to the nominal)
-  - [2]-th : weight with all-leptons-DOWN variation of the REAL efficiencies (normalised to the nominal)
-  - [3]-th : weight with all-leptons-UP variation of the FAKE efficiencies (normalised to the nominal)
-  - [4]-th : weight with all-leptons-DOWN variation of the FAKE efficiencies (normalised to the nominal)
+  - `MMWeight` : nominal weight
+  - `MMWeight_r_up` : weight with all-leptons-UP variation of the REAL efficiencies (normalised to the nominal)
+  - `MMWeight_r_dn` : weight with all-leptons-DOWN variation of the REAL efficiencies (normalised to the nominal)
+  - `MMWeight_f_up` : weight with all-leptons-UP variation of the FAKE efficiencies (normalised to the nominal)
+  - `MMWeight_f_dn` : weight with all-leptons-DOWN variation of the FAKE efficiencies (normalised to the nominal)
 
-Default values for the vector are `{1.0,1.0,1.0,1.0,1.0}` so that non-relevant events get unaffected by the weight.
+Default values for the weights are `{1.0,1.0,1.0,1.0,1.0}` so that non-relevant events get unaffected by the weight, if applied.
 
 The weight should be applied as follows:
 
 ```
-physics->Draw("myVar","MMWeight[0] * (mySelection)")
+physics->Draw("myVar","MMWeight * (mySelection)")
 ```
 
 for the nominal case, and
 
 ```
-physics->Draw("myVar","MMWeight[0] * MMWeight[1] * (mySelection)")
+physics->Draw("myVar","MMWeight * MMWeight_r_up * (mySelection)")
 ...
 
 ```
@@ -163,6 +163,7 @@ Other job options that can be set are:
 
    - `m_useTAntiTRates` : set this to `True` if the input QMisID rates for anti-tight electrons have been measured in a mixed tight-anti-tight region.
    - `m_doMMClosure` : set this to `True` if running the closure test.
+   - `m_m_useTrigMatchingInfo` : set this to `True` if different rates need to be read depending on whether a lepton is trigger matched or not. **NB**: this options requires to have the `m_RRFR_YES_TM_dir`, `m_RRFR_NO_TM_dir` paths to the exclusive rates set.
    - `m_useEtaParametrisation` : set this to `True` if r/f efficiencies have been binned also in eta.Default is pT-only.
    
 <a name="ntupreprocesserjobsubscripts"/>
@@ -170,6 +171,6 @@ Other job options that can be set are:
 
 #### submit-local-HTopMultilepNTupReprocesser.py
 
-Execute this script to run the ntuple reprocesser interactively. Since no more than one tree at a time (data, ttbar) will ever need reprocessing, launching the job interactively is ok.
+Execute this script to run the ntuple reprocesser interactively. Since no more than one or few trees at a time (data, ttbar) will ever need reprocessing, launching the job interactively is ok.
 Command-line options are available through `--help`.
 The script will recreate a new base directory with the same subdirectory structure as the input.
