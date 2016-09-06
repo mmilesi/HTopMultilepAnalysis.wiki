@@ -32,7 +32,7 @@ Make sure you download **both** packages and setup the correct ASG release!
 Package name | Tag | ASG Release
 ------------ | ---------- | ----------
 xAODAnaHelpers | HTopMultilep-00-02-01 | 2.4.15
-HTopMultilepAnalysis | 00-02-00 | 2.4.15
+HTopMultilepAnalysis | 00-02-03 | 2.4.15
 
 <a name="installing"/>
 ## Installing
