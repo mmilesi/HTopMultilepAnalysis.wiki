@@ -48,23 +48,32 @@ NB: in Git, you can’t really check out a tag, since they can’t be moved arou
 
 * checkout xAH:
 
+
+
 ```
-git clone git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
+git clone https://github.com/UCATLAS/xAODAnaHelpers xAODAnaHelpers
 cd xAODAnaHelpers
-git checkout -b  myxAHTagLocalName XX-YY-ZZ
+git checkout -b myxAHTagLocalName XX-YY-ZZ
 ```
 
-, where `myxAHTagLocalName` is a name of your choice for the local branch that points to the chosen tag.
-
+, where ```myxAHTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. I recommend to use the same name ```XX-YY-ZZ``` as the tag you want to check out.
 
 * checkout HTopMultilepAnalysis:
 
 ```
-git clone git@github.com:mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
+git clone https://github.com/mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
 cd HTopMultilepAnalysis
-git checkout -b  myHTopMLTagLocalName XX-YY-ZZ
+git checkout -b myHTopMLTagLocalName XX-YY-ZZ
 ```
-, where ```myHTopMLTagLocalName``` is a name of your choice for the local branch that points to the chosen tag.
+
+, where ```myHTopMLTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. I recommend to use the same name ```XX-YY-ZZ``` as the tag you want to check out.
+
+**NB**: if you have a GitHub account and [SSH keys set up](https://help.github.com/articles/generating-an-ssh-key/), you can also clone over SSH instead of https:
+
+```
+git clone git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
+git clone git@github.com:mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
+```
 
 ### For SVN users
 
