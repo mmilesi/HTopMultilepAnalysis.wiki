@@ -30,7 +30,7 @@ It works by setting up an appropriate [ASG Base](https://twiki.cern.ch/twiki/bin
 Make sure you download **both** packages and setup the correct ASG release!
 
 Package name | Tag | Date | ASG Release
------------- | ---------- | ----------
+------------ | ---------- | ---------- | ----------
 xAODAnaHelpers | HTopMultilep-00-02-01 | 30 Aug 2016 | 2.4.15
 HTopMultilepAnalysis | 00-02-03 | 6 Sep 2016 | 2.4.15
 
