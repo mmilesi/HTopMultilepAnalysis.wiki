@@ -31,8 +31,8 @@ Make sure you download **both** packages and setup the correct ASG release!
 
 Package name | Tag | Date | ASG Release
 ------------ | ---------- | ---------- | ----------
-xAODAnaHelpers | HTopMultilep-00-02-01 | 30 Aug 2016 | 2.4.15
-HTopMultilepAnalysis | 00-02-03 | 6 Sep 2016 | 2.4.15
+xAODAnaHelpers | HTopMultilep-00-02-02 | 03 Oct 2016 | 2.4.18
+HTopMultilepAnalysis | 00-02-04 | 03 Oct 2016 | 2.4.18
 
 <a name="installing"/>
 ## Installing
@@ -47,8 +47,6 @@ NB: in Git, you can’t really check out a tag, since they can’t be moved arou
 ### For Git users
 
 * checkout xAH:
-
-
 
 ```
 git clone https://github.com/UCATLAS/xAODAnaHelpers xAODAnaHelpers
