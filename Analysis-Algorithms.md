@@ -2,11 +2,10 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [Introduction](#introduction)
-  - [Current recommended tags](#currentrecommendedtags)
-  - [Installing](#installing)
-  - [Setting up ](#settingup)
-  - [Running the analysis](#runningtheanalysis)
+- [Analysis Configuration](#jobconfig)
+  - [Basic setup](#setup)
+  - [Compiling code](#compile)
+  - [Configure and run the analysis](#runanalysis)
 - [Analysis Algorithms](#analysisalgorithms)
   - [HTopMultilepEventSelection.cxx](#htopmultilepeventselection)
   - [HTopMultiepAnalysis.cxx](#htopmultilepanalysis)
@@ -18,84 +17,34 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-<a name="introduction"/>
-# Introduction
+<a name="jobconfig"/>
+# Analysis Configuration
 
-A RootCore package to be used alongside [xAODAnaHelpers](https://github.com/UCATLAS/xAODAnaHelpers) for the ATLAS Run2 ttH to multileptons analysis.
-It works by setting up an appropriate [ASG Base](https://twiki.cern.ch/twiki/bin/view/AtlasProtected/AnalysisBase) release.
+<a name="setup"/>
+## Basic setup
 
-<a name="currentrecommendedtags"/>
-## Current recommended tags
-
-Make sure you download **both** packages and setup the correct ASG release!
-
-Package name | Tag | Date | ASG Release
------------- | ---------- | ---------- | ----------
-xAODAnaHelpers | HTopMultilep-00-02-02 | 03 Oct 2016 | 2.4.18
-HTopMultilepAnalysis | 00-02-04 | 03 Oct 2016 | 2.4.18
-
-<a name="installing"/>
-## Installing
-
-In order to be up and running, you need first to check out some suitable tag of both HTopMultilepAnalysis and xAODAnaHelpers.
-Both packages are maintained in Git now and take also advantage of the very nice features of the GitHub web interface. However, **upon request** we can still release tags also on SVN at CERN for non-Git-acquainted users.
-
-### Tags in Git
-
-NB: in Git, you can’t really check out a tag, since they can’t be moved around. If you want to put a version of your repository in your working directory that looks like a specific tag, you can create a new branch at a specific tag with `git checkout -b [branchname] [tagname]` (see [here](https://git-scm.com/book/en/v2/Git-Basics-Tagging) for more info)
-
-### For Git users
-
-* checkout xAH:
+* For convenience, create a soft link to the `HTopMultilepAnalysis/scripts/` directory first:
 
 ```
-git clone https://github.com/UCATLAS/xAODAnaHelpers xAODAnaHelpers
-cd xAODAnaHelpers
-git checkout -b myxAHTagLocalName XX-YY-ZZ
+ln -s HTopMultilepAnalysis/scripts .
 ```
 
-, where ```myxAHTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. I recommend to use the same name ```XX-YY-ZZ``` as the tag you want to check out.
-
-* checkout HTopMultilepAnalysis:
+   * If you wish to run on the Grid, or using FAX, remember to source the following scripts first:
 
 ```
-git clone https://github.com/mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
-cd HTopMultilepAnalysis
-git checkout -b myHTopMLTagLocalName XX-YY-ZZ
+source scripts/setupForFAX.sh
+source scripts/setupForGrid.sh
 ```
-
-, where ```myHTopMLTagLocalName``` is a name of your choice for the local branch that points to the chosen tag. I recommend to use the same name ```XX-YY-ZZ``` as the tag you want to check out.
-
-**NB**: if you have a GitHub account and [SSH keys set up](https://help.github.com/articles/generating-an-ssh-key/), you can also clone over SSH instead of https:
-
-```
-git clone git@github.com:UCATLAS/xAODAnaHelpers.git xAODAnaHelpers
-git clone git@github.com:mmilesi/HTopMultilepAnalysis.git HTopMultilepAnalysis
-```
-
-### For SVN users
-
-* checkout xAH:
-```
-svn co svn+ssh://svn.cern.ch/reps/atlasinst/Institutes/UChicago/xAODAnaHelpers/tags/xAODAnaHelpers-XX-YY-ZZ xAODAnaHelpers
-```
-* checkout HTopMultilepAnalysis:
-```
-svn co svn+ssh://svn.cern.ch/reps/atlasphys-hsg8/Physics/Higgs/HSG8/AnalysisCode/multileptons/xAOD/HTopMultilepAnalysis/tags/HTopMultilepAnalysis-XX-YY-ZZ  HTopMultilepAnalysis
-```
-
-<a name="settingup"/>
-## Setting up
 
 * Setup the release:
 
 ```
-rcSetup Base,X.Y.Z
+rcSetup Base(Top),X.Y.Z
 ```
 
-* Checkout requested special tags of ASG packages (**una tantum**):
+   * Checkout requested special tags of ASG packages (**una tantum**):
 
-Sometimes in order to get `xAODAnaHelpers` work you need to manually checkout some ASG packages (and/or apply some svn patches to the packages in the ASG release).
+Sometimes in order to get `xAODAnaHelpers` working you need to manually checkout some ASG packages (and/or apply some svn patches to the packages in the ASG release).
 By executing a handy python helper (remembering to give as command argument also the number identifier of the ASG release of your choice), and you'll automatically have all the recommended package tags:
 
 ```
@@ -104,32 +53,32 @@ python xAODAnaHelpers/scripts/checkoutASGtags.py X.Y.Z
 
 This has to be done only for the first time you set up a given ASG release! Remember to execute it every time you update the release though.
 
-* Compile with RootCore:
+<a name="compile"/>
+## Compile code
 
-This needs to be done every time you log into a new session and setup the release:
+* (After any special setup), set the environment for the ASG packages (NB: this needs to be done every time you log into a new session after setting up the release):
 
 ```
 rc find packages
+```
+
+* Then compile:
+
+```
 rc compile
 ```
 
-If you have changed ASG release, or added new algorithms to your package, cleanup RootCore before executing the two commands above:
+   * If you have changed ASG release, or added new algorithms to your package, cleanup RootCore before executing the two commands above:
 
 ```
 rc clean
 rc clean_dep
 ```
 
-<a name="runningtheanalysis"/>
-## Running the analysis
+<a name="runanalysis"/>
+## Configure and run the analysis
 
-It's now time to run! For convenience, create a soft link to the `HTopMultilepAnalysis/scripts/` directory first:
-
-```
-ln -s HTopMultilepAnalysis/scripts .
-```
-
-Let's look at the content of the `scripts/` folder.
+Let's look more in detail at the content of the `scripts/` folder.
 
  * Configuration scripts
 
@@ -171,15 +120,6 @@ xAH_run.py --help
 
 or look up into the [xAH docs](https://xaodanahelpers.readthedocs.org/en/latest/UsingUs.html)
 
-
- * Setup scripts
-
-```
-setupForFAX.sh
-setupForGrid.sh
-```
-
-A few helper scripts which need to be sourced whether you wish to run on the Grid, or using FAX. Remember to source these scripts first, and only **after** doing this, setup the ASG release and compile (see instructions above).
 
 <a name="analysisalgorithms"/>
 # Analysis Algorithms
